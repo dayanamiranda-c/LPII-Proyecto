@@ -1,0 +1,12 @@
+package com.example.demo.repository;
+
+
+
+import com.example.demo.entity.ProductoUnidad;
+import com.example.demo.entity.ProductoUnidadId;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface ProductoUnidadRepository extends JpaRepository<ProductoUnidad, ProductoUnidadId> {
+}

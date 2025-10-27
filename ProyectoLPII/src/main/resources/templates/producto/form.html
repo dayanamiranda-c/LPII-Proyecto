@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+     <!-- El título se define dinámicamente basado en si el producto tiene ID o no -->
+     <title th:text="${producto.productoId == null ? 'Nuevo Producto' : 'Editar Producto'} + ' - Inka Productos'">Formulario Producto</title>
+</head>
+<body>
+    <!-- Define el contenido que reemplazará al fragmento 'content' del layout -->
+    <div layout:fragment="content" class="max-w-2xl mx-auto py-6 sm:px-6 lg:px-8">
+        <!-- Título de la página -->
+        <h1 class="text-2xl font-bold text-gray-900 mb-6 text-center"
+            th:text="${producto.productoId == null ? 'Registrar Nuevo Producto' : 'Editar Producto'}">Formulario de Producto</h1>
+
+         <!-- Contenedor del formulario con fondo blanco y sombra -->
+         <div class="bg-white p-8 rounded-lg shadow-md border border-gray-200">
+
+            <!-- Formulario: apunta a /productos/guardar y usa el objeto 'producto' del modelo -->
+            <form th:action="@{/productos/guardar}" th:object="${producto}" method="post" class="space-y-6">
+
+                <!-- ***** Bloque para mostrar errores de validación generales (DENTRO DEL FORM) ***** -->
+                <div th:if="${#fields.hasErrors('*')}" class="mb-6 p-4 text-sm text-red-700 rounded-lg bg-red-100 border border-red-200" role="alert">
+                     <strong class="font-bold">¡Error!</strong> Hay problemas con los datos ingresados:
+                     <ul class="mt-2 list-disc list-inside">
+                         <!-- Itera sobre todos los errores -->
+                         <li th:each="err : ${#fields.errors('*')}" th:text="${err}"></li>
+                     </ul>
+                </div>
+
+                <!-- Campo oculto para el ID, crucial para saber si es edición -->
+                <input type="hidden" th:field="*{productoId}" />
+
+                <!-- Fila con SKU y Categoría -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="sku" class="block text-sm font-medium text-gray-700">SKU:</label>
+                        <input type="text" id="sku" th:field="*{sku}" required maxlength="30" placeholder="Ej: LAP-HP-15-001"
+                               class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                               th:classappend="${#fields.hasErrors('sku')} ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : ''"/>
+                         <!-- Muestra error específico para SKU -->
+                         <span th:if="${#fields.hasErrors('sku')}" th:errors="*{sku}" class="text-red-600 text-xs mt-1 block"></span>
+                    </div>
+					<div>
+					                        <label for="categoria.categoriaId" class="block text-sm font-medium text-gray-700">Categoría:</label>
+					                        <select th:field="*{categoria.categoriaId}" required
+					                                class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md"
+					                                th:classappend="${#fields.hasErrors('categoria')} ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : ''">
+					                            <option value="">-- Seleccione Categoría --</option>
+					                            <option th:each="cat : ${categorias}" th:value="${cat.categoriaId}" th:text="${cat.nombre}"></option>
+					                        </select>
+					                         <span th:if="${#fields.hasErrors('categoria')}" th:errors="*{categoria}" class="text-red-600 text-xs mt-1 block"></span>
+					                     </div>
+                </div>
+
+                <!-- Campo Nombre -->
+                <div>
+                    <label for="nombre" class="block text-sm font-medium text-gray-700">Nombre del Producto:</label>
+                    <input type="text" id="nombre" th:field="*{nombre}" required maxlength="120" placeholder="Ej: Laptop HP Pavilion 15"
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                           th:classappend="${#fields.hasErrors('nombre')} ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : ''"/>
+                     <span th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}" class="text-red-600 text-xs mt-1 block"></span>
+                </div>
+
+                <!-- Campo Descripción -->
+                <div>
+                    <label for="descripcion" class="block text-sm font-medium text-gray-700">Descripción:</label>
+                    <textarea id="descripcion" th:field="*{descripcion}" maxlength="500" rows="3" placeholder="Detalles del producto..."
+                              class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                              th:classappend="${#fields.hasErrors('descripcion')} ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : ''"></textarea>
+                     <span th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}" class="text-red-600 text-xs mt-1 block"></span>
+                </div>
+
+                <!-- Fila con Código Barras y Precio -->
+                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                     <div>
+                        <label for="codigoBarras" class="block text-sm font-medium text-gray-700">Código Barras (EAN/UPC):</label>
+                        <input type="text" id="codigoBarras" th:field="*{codigoBarras}" maxlength="50" placeholder="Ej: 7751234567890"
+                               class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                               th:classappend="${#fields.hasErrors('codigoBarras')} ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : ''"/>
+                         <span th:if="${#fields.hasErrors('codigoBarras')}" th:errors="*{codigoBarras}" class="text-red-600 text-xs mt-1 block"></span>
+                     </div>
+                      <div>
+                        <label for="precioLista" class="block text-sm font-medium text-gray-700">Precio Lista (S/.):</label>
+                        <input type="number" step="0.01" min="0" id="precioLista" th:field="*{precioLista}" placeholder="0.00"
+                               class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                               th:classappend="${#fields.hasErrors('precioLista')} ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : ''"/>
+                         <span th:if="${#fields.hasErrors('precioLista')}" th:errors="*{precioLista}" class="text-red-600 text-xs mt-1 block"></span>
+                     </div>
+                 </div>
+
+                <!-- Checkbox Activo -->
+                 <div class="flex items-center pt-2">
+                     <input id="activo" type="checkbox" th:field="*{activo}"
+                            class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded">
+                     <label for="activo" class="ml-2 block text-sm text-gray-900">Producto Activo</label>
+                 </div>
+
+                <!-- Botones Guardar y Cancelar -->
+                <div class="flex justify-end space-x-3 pt-6 border-t border-gray-200 mt-8">
+                    <a th:href="@{/productos}" class="inline-flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        Cancelar
+                    </a>
+                    <button type="submit" class="inline-flex items-center justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                         <i class="fas fa-save mr-2"></i> Guardar Producto
+                    </button>
+                </div>
+            </form> <!-- Fin del form -->
+         </div> <!-- Fin del div contenedor blanco -->
+    </div> <!-- Fin del layout fragment -->
+</body>
+</html>

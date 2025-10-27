@@ -1,0 +1,36 @@
+package com.example.demo.controller;
+
+
+
+import com.example.demo.dto.MovimientoDTO;
+import com.example.demo.service.impl.InventarioServiceImpl;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+
+@Controller
+@RequestMapping("/inventario")
+public class InventarioController {
+
+    @Autowired
+    private InventarioServiceImpl service;
+
+    @GetMapping
+    public String listar(Model model) {
+        model.addAttribute("inventario", service.listar());
+        return "inventario/lista";
+    }
+
+    @GetMapping("/movimiento")
+    public String movimientoForm(Model model) {
+        model.addAttribute("movimiento", new MovimientoDTO());
+        return "inventario/movimiento";
+    }
+
+    @PostMapping("/movimiento")
+    public String registrarMovimiento(@ModelAttribute MovimientoDTO dto) {
+        service.registrarMovimiento(dto);
+        return "redirect:/inventario";
+    }
+}

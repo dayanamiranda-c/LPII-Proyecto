@@ -1,0 +1,61 @@
+package com.example.demo.entity;
+
+import java.io.Serializable;
+import java.time.LocalDateTime;
+import jakarta.persistence.*;
+import lombok.*;
+
+@Entity
+@Table(name = "inventario")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+public class Inventario {
+
+    @EmbeddedId
+    private InventarioId id;
+
+    private double cantidad;
+
+    @Column(name = "stock_min")
+    private double stockMin;
+
+    @Column(name = "stock_max")
+    private Double stockMax;
+
+    @Column(name = "ultima_actualizacion")
+    private LocalDateTime ultimaActualizacion;
+
+    @Embeddable
+    @Getter
+    @Setter
+    @NoArgsConstructor
+    public static class InventarioId implements Serializable {
+
+        @Column(name = "almacen_id")
+        private Integer almacenId;
+
+        @Column(name = "producto_id")
+        private Integer productoId;
+
+        // 🔹 Constructor explícito (para evitar el error del controller)
+        public InventarioId(Integer almacenId, Integer productoId) {
+            this.almacenId = almacenId;
+            this.productoId = productoId;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) return true;
+            if (!(o instanceof InventarioId)) return false;
+            InventarioId that = (InventarioId) o;
+            return almacenId.equals(that.almacenId) &&
+                   productoId.equals(that.productoId);
+        }
+
+        @Override
+        public int hashCode() {
+            return almacenId.hashCode() + productoId.hashCode();
+        }
+    }

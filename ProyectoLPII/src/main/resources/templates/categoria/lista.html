@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Categorías - Inka Productos</title>
+</head>
+<body>
+    <div layout:fragment="content" class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center mb-6">
+             <h1 class="text-3xl font-bold text-gray-900">Listado de Categorías</h1>
+             <a th:href="@{/categorias/nuevo}" class="inline-flex items-center px-4 py-2 bg-indigo-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-700 active:bg-indigo-900 focus:outline-none focus:border-indigo-900 focus:ring ring-indigo-300 disabled:opacity-25 transition ease-in-out duration-150">
+                 <i class="fas fa-plus mr-2"></i> Nueva Categoría
+            </a>
+        </div>
+
+
+        <div th:if="${success}" class="mb-4 p-4 text-sm text-green-700 bg-green-100 rounded-lg border border-green-200 flex items-center" role="alert">
+            <i class="fas fa-check-circle mr-2"></i>
+            <span th:text="${success}"></span>
+        </div>
+        <div th:if="${error}" class="mb-4 p-4 text-sm text-red-700 bg-red-100 rounded-lg border border-red-200 flex items-center" role="alert">
+             <i class="fas fa-exclamation-triangle mr-2"></i>
+            <span th:text="${error}"></span>
+        </div>
+
+        <div class="shadow overflow-hidden border-b border-gray-200 sm:rounded-lg bg-white">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nombre</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Descripción</th>
+                        <th scope="col" class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Activo</th>
+                        <th scope="col" class="relative px-6 py-3"><span class="sr-only">Acciones</span></th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                    <tr th:each="categoria : ${categorias}" class="hover:bg-gray-50">
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900" th:text="${categoria.categoriaId}">1</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" th:text="${categoria.nombre}">Nombre Cat</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 max-w-xs truncate" th:text="${categoria.descripcion}" th:title="${categoria.descripcion}">Desc Cat</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-center">
+                             <span th:if="${categoria.activo}" class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Sí</span>
+                             <span th:unless="${categoria.activo}" class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">No</span>
+                        </td>
+                         <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-2">
+                            <a th:href="@{/categorias/editar/{id}(id=${categoria.categoriaId})}" class="text-indigo-600 hover:text-indigo-900" title="Editar">
+                                <i class="fas fa-pencil-alt"></i>
+                            </a>
+							<a th:href="@{/categorias/eliminar/{id}(id=${categoria.categoriaId})}"
+							   class="text-red-600 hover:text-red-900"
+							   title="Eliminar"
+							   th:onclick="|return confirm('¿Estás seguro de eliminar la categoría \'__${categoria.nombre}__\'?');|">
+							    <i class="fas fa-trash-alt"></i>
+							</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(categorias)}">
+                         <td colspan="5" class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-center italic">No hay categorías para mostrar.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

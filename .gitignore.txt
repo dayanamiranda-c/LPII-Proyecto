@@ -1,0 +1,15 @@
+# Archivos de build y Maven
+/target/
+
+# Archivos de IDE (Spring Tool Suite/Eclipse/VSCode)
+.classpath
+.project
+.settings/
+.vscode/
+
+# Logs
+*.log
+
+# Sistema Operativo
+.DS_Store
+Thumbs.db

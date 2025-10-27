@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      layout:decorate="~{layout}"> <head>
+    <title>Inicio - Inka Productos</title>
+</head>
+<body>
+    <div layout:fragment="content" class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+        <div class="px-4 py-8 sm:px-0">
+            <h1 class="text-4xl font-extrabold text-gray-900 mb-6">Bienvenido a Inka Productos</h1>
+            <p class="text-lg text-gray-600 mb-8">
+                Tu plataforma integral para la gestión de inventario y productos.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-l-4 border-indigo-500">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-3">Gestión de Productos</h2>
+                    <p class="text-gray-600 mb-4">Crea, edita y administra el catálogo de artículos.</p>
+                    <a th:href="@{/productos}" class="text-indigo-600 hover:text-indigo-800 font-medium flex items-center group">
+                        Ir al Módulo
+                        <svg class="ml-1 w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </a>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-l-4 border-green-500">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-3">Movimientos de Stock</h2>
+                    <p class="text-gray-600 mb-4">Registra entradas, salidas y consulta el historial.</p>
+                    <a th:href="@{/inventario/movimientos}" class="text-green-600 hover:text-green-800 font-medium flex items-center group">
+                        Ver Historial
+                        <svg class="ml-1 w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </a>
+                </div>
+
+                 <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-l-4 border-blue-500">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-3">Inventario Actual</h2>
+                    <p class="text-gray-600 mb-4">Consulta el stock disponible por almacén.</p>
+                    <a th:href="@{/inventario}" class="text-blue-600 hover:text-blue-800 font-medium flex items-center group">
+                        Ver Inventario
+                        <svg class="ml-1 w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </a>
+                </div>
+
+                <div sec:authorize="hasAuthority('ADMIN')" class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-l-4 border-yellow-500 md:col-span-3"> <h2 class="text-xl font-semibold text-gray-800 mb-3">Configuración de Maestros</h2>
+                    <p class="text-gray-600 mb-4">Administra categorías, unidades, almacenes y usuarios.</p>
+                    <a th:href="@{/categorias}" class="text-yellow-600 hover:text-yellow-800 font-medium flex items-center group">
+                        Ir a Configuración
+                        <svg class="ml-1 w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="mt-12 p-6 bg-indigo-50 border border-indigo-200 rounded-xl">
+                 <div class="flex">
+                    <div class="flex-shrink-0">
+                      <svg class="h-5 w-5 text-indigo-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+                      </svg>
+                    </div>
+                    <div class="ml-3">
+                      <p class="text-sm font-medium text-indigo-800">
+                        Consejo: Empieza creando tus Categorías y Unidades de Medida en el menú Configuración para poder registrar tu primer producto.
+                      </p>
+                    </div>
+                  </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

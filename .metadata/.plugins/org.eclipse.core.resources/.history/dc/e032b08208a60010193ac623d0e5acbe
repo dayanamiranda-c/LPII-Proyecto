@@ -1,0 +1,48 @@
+package com.example.demo.controller;
+
+
+
+import com.example.demo.entity.Producto;
+import com.example.demo.service.impl.ProductoServiceImpl;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+
+@Controller
+@RequestMapping("/productos")
+public class ProductoController {
+
+    @Autowired
+    private ProductoServiceImpl service;
+
+    @GetMapping
+    public String listar(Model model) {
+        model.addAttribute("productos", service.listar());
+        return "productos/lista";
+    }
+
+    @GetMapping("/nuevo")
+    public String nuevo(Model model) {
+        model.addAttribute("producto", new Producto());
+        return "productos/form";
+    }
+
+    @PostMapping
+    public String guardar(@ModelAttribute Producto producto) {
+        service.guardar(producto);
+        return "redirect:/productos";
+    }
+
+    @GetMapping("/editar/{id}")
+    public String editar(@PathVariable Integer id, Model model) {
+        model.addAttribute("producto", service.buscar(id));
+        return "productos/form";
+    }
+
+    @GetMapping("/eliminar/{id}")
+    public String eliminar(@PathVariable Integer id) {
+        service.eliminar(id);
+        return "redirect:/productos";
+    }
+}

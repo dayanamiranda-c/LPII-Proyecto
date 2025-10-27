@@ -1,0 +1,27 @@
+package com.example.demo.entity;
+
+
+
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.io.Serializable;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "inventario")
+@Getter
+@Setter
+public class Inventario implements Serializable {
+
+    @EmbeddedId
+    private InventarioId id;
+
+    private double cantidad;
+    private double stockMin;
+    private Double stockMax;
+
+    @Column(name = "ultima_actualizacion")
+    private LocalDateTime ultimaActualizacion;
+}

@@ -1,0 +1,31 @@
+package com.example.demo.service;
+
+
+import com.example.demo.entity.Categoria;
+import com.example.demo.repository.CategoriaRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import java.util.List;
+
+@Service
+public class CategoriaService {
+
+    @Autowired
+    private CategoriaRepository repository;
+
+    public List<Categoria> listar() {
+        return repository.findAll();
+    }
+
+    public void guardar(Categoria categoria) {
+        repository.save(categoria);
+    }
+
+    public Categoria buscar(Integer id) {
+        return repository.findById(id).orElse(null);
+    }
+
+    public void eliminar(Integer id) {
+        repository.deleteById(id);
+    }
+}

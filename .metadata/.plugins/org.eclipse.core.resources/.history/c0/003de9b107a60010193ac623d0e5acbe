@@ -1,0 +1,23 @@
+package com.example.demo.controller;
+
+
+
+import com.example.demo.repository.InventarioRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+
+@Controller
+@RequestMapping("/reportes")
+public class AuthController {
+
+    @Autowired
+    private InventarioRepository inventarioRepository;
+
+    @GetMapping("/stock")
+    public String reporteStock(Model model) {
+        model.addAttribute("reporte", inventarioRepository.findAll());
+        return "reportes/stock";
+    }
+}

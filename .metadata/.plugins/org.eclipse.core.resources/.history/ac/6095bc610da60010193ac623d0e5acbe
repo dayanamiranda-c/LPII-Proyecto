@@ -1,0 +1,5 @@
+package com.example.demo.service;
+
+public Optional<Inventario> obtenerPorId(InventarioId id) {
+    return inventarioRepository.findById(id);
+}

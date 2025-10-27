@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Almacenes - Inka Productos</title>
+</head>
+<body>
+    <div layout:fragment="content" class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-3xl font-bold text-gray-900">Listado de Almacenes</h1>
+             <a th:href="@{/almacenes/nuevo}" class="inline-flex items-center px-4 py-2 bg-indigo-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-700 active:bg-indigo-900 focus:outline-none focus:border-indigo-900 focus:ring ring-indigo-300 disabled:opacity-25 transition ease-in-out duration-150">
+                <i class="fas fa-plus mr-2"></i> Nuevo Almacén
+            </a>
+        </div>
+
+
+		<div th:if="${success}" class="mb-4 p-4 text-sm text-green-700 bg-green-100 rounded-lg border border-green-200 flex items-center" role="alert">
+		    <i class="fas fa-check-circle mr-2"></i>
+		    <span th:text="${success}"></span>
+		</div>
+		<div th:if="${error}" class="mb-4 p-4 text-sm text-red-700 bg-red-100 rounded-lg border border-red-200 flex items-center" role="alert">
+		     <i class="fas fa-exclamation-triangle mr-2"></i>
+		    <span th:text="${error}"></span>
+		</div>
+
+		<div class="flex justify-between items-center mb-6">
+
+        <div class="shadow overflow-hidden border-b border-gray-200 sm:rounded-lg bg-white">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nombre</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tipo</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Dirección</th>
+                        <th scope="col" class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Activo</th>
+                        <th scope="col" class="relative px-6 py-3"><span class="sr-only">Acciones</span></th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                    <tr th:each="almacen : ${almacenes}" class="hover:bg-gray-50">
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900" th:text="${almacen.almacenId}">1</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" th:text="${almacen.nombre}">Almacén Central</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                             <span th:text="${almacen.tipo}"
+                                   th:classappend="${almacen.tipo.name() == 'PRINCIPAL' ? 'text-indigo-600 font-semibold' : (almacen.tipo.name() == 'SECUNDARIO' ? 'text-green-600' : 'text-yellow-600')}">
+                                   PRINCIPAL
+                             </span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 max-w-xs truncate" th:text="${almacen.direccion}" th:title="${almacen.direccion}">Av. Principal 123</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-center">
+                             <span th:if="${almacen.activo}" class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Sí</span>
+                             <span th:unless="${almacen.activo}" class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">No</span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-2">
+                            <a th:href="@{/almacenes/editar/{id}(id=${almacen.almacenId})}" class="text-indigo-600 hover:text-indigo-900" title="Editar">
+                                <i class="fas fa-pencil-alt"></i>
+                            </a>
+							<a th:href="@{/almacenes/eliminar/{id}(id=${almacen.almacenId})}"
+							   class="text-red-600 hover:text-red-900"
+							   title="Eliminar"
+							   th:onclick="|return confirm('¿Estás seguro de eliminar el almacén \'__${almacen.nombre}__\'?');|">
+							    <i class="fas fa-trash-alt"></i>
+							</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(almacenes)}">
+                         <td colspan="6" class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-center italic">No hay almacenes para mostrar.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+package com.example.demo.entity;
+
+
+
+import java.time.LocalDateTime;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.Setter;
+
+@Entity
+@Table(name = "producto_unidad")
+@Getter
+@Setter
+public class ProductoUnidad {
+
+    @EmbeddedId
+    private ProductoUnidadId id;
+
+    private double factor;
+    private boolean esBase;
+
+    @Column(name = "ultima_actualizacion")
+    private LocalDateTime ultimaActualizacion;
+
+
+}

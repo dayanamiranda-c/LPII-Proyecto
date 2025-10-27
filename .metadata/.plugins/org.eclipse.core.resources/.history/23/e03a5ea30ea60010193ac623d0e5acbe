@@ -1,0 +1,50 @@
+package com.example.demo.controller;
+
+
+@Controller
+@RequestMapping("/inventario")
+public class InventarioController {
+
+    @Autowired
+    private InventarioService inventarioService;
+
+    // 🔹 Listar todo
+    @GetMapping
+    public String listar(Model model) {
+        model.addAttribute("inventarios", inventarioService.listar());
+        return "inventario/lista";
+    }
+
+    // 🔹 Formulario nuevo
+    @GetMapping("/nuevo")
+    public String nuevo(Model model) {
+        model.addAttribute("inventario", new Inventario());
+        return "inventario/form";
+    }
+
+    // 🔹 Guardar o actualizar
+    @PostMapping("/guardar")
+    public String guardar(@ModelAttribute Inventario inventario) {
+        inventarioService.guardar(inventario);
+        return "redirect:/inventario";
+    }
+
+    // 🔹 Editar (usa la clave compuesta)
+    @GetMapping("/editar/{productoId}/{almacenId}")
+    public String editar(@PathVariable Integer productoId, @PathVariable Integer almacenId, Model model) {
+        InventarioId id = new InventarioId(productoId, almacenId);
+        Inventario inventario = inventarioService.obtenerPorId(id)
+                .orElseThrow(() -> new RuntimeException("Inventario no encontrado"));
+        model.addAttribute("inventario", inventario);
+        return "inventario/form";
+    }
+
+    // 🔹 Eliminar (también usa la clave compuesta)
+    @GetMapping("/eliminar/{productoId}/{almacenId}")
+    public String eliminar(@PathVariable Integer productoId, @PathVariable Integer almacenId) {
+        InventarioId id = new InventarioId(productoId, almacenId);
+        inventarioService.eliminar(id);
+        return "redirect:/inventario";
+    }
+}
+

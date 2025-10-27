@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Movimientos de Inventario - Inka Productos</title>
+</head>
+<body>
+    <div layout:fragment="content" class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+         <div class="flex justify-between items-center mb-6">
+            <h1 class="text-3xl font-bold text-gray-900" th:text="${titulo ?: 'Historial de Movimientos'}">Historial de Movimientos</h1>
+             </div>
+
+        <div class="shadow overflow-hidden border-b border-gray-200 sm:rounded-lg bg-white">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Almacén</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Producto</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tipo</th>
+                        <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Cantidad</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Referencia</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Usuario</th>
+                        </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                    <tr th:each="mov : ${movimientos}" class="hover:bg-gray-50">
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900" th:text="${mov.inventarioMovimientoId}">1</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" th:text="${#temporals.format(mov.fechaMovimiento, 'dd/MM/yy HH:mm')}">Fecha</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" th:text="${mov.almacen?.nombre ?: mov.almacen?.almacenId}">Almacén</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 max-w-xs truncate" th:text="${mov.producto?.nombre ?: mov.producto?.productoId}" th:title="${mov.producto?.nombre}">Producto</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm">
+                            <span th:switch="${mov.tipoMovimiento?.name()}">
+                                <span th:case="'ENTRADA'" class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Entrada</span>
+                                <span th:case="'SALIDA'" class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">Salida</span>
+                                <span th:case="'AJUSTE'" class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Ajuste</span>
+                                <span th:case="*" th:text="${mov.tipoMovimiento?.name()}" class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">Tipo</span>
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-right" th:text="${#numbers.formatDecimal(mov.cantidad, 1, 'COMMA', 2, 'POINT')}">10.00</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 max-w-xs truncate" th:text="${mov.referencia}" th:title="${mov.referencia}">Ref</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" th:text="${mov.usuario}">Usuario</td>
+                        </tr>
+                    <tr th:if="${#lists.isEmpty(movimientos)}">
+                         <td colspan="8" class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-center italic">No hay movimientos para mostrar.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        </div>
+</body>
+</html>

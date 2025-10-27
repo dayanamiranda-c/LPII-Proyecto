@@ -1,0 +1,52 @@
+package com.example.demo.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+import com.example.demo.entity.Almacen;
+import com.example.demo.service.impl.AlmacenServiceImpl;
+
+import ch.qos.logback.core.model.Model;
+
+@Controller
+@RequestMapping("/almacenes")
+public class AlmacenController {
+
+    @Autowired
+    private AlmacenServiceImpl service;
+
+    @GetMapping
+    public String listar(Model model) {
+        model.addAttribute("almacenes", service.listar());
+        return "almacenes/lista";
+    }
+
+    @GetMapping("/nuevo")
+    public String nuevo(Model model) {
+        model.addAttribute("almacen", new Almacen());
+        return "almacenes/form";
+    }
+
+    @PostMapping
+    public String guardar(@ModelAttribute Almacen almacen) {
+        service.guardar(almacen);
+        return "redirect:/almacenes";
+    }
+
+    @GetMapping("/editar/{id}")
+    public String editar(@PathVariable Integer id, Model model) {
+        model.addAttribute("almacen", service.buscar(id));
+        return "almacenes/form";
+    }
+
+    @GetMapping("/eliminar/{id}")
+    public String eliminar(@PathVariable Integer id) {
+        service.eliminar(id);
+        return "redirect:/almacenes";
+    }
+}

@@ -1,0 +1,79 @@
+package com.example.demo;
+
+
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
+
+import com.example.demo.entity.Inventario;
+import com.example.demo.entity.Inventario.InventarioId;
+import com.example.demo.repository.InventarioRepository;
+import com.example.demo.service.impl.InventarioServiceImpl;
+
+class InventarioServiceTest {
+
+    @Mock
+    private InventarioRepository repo;
+
+    @InjectMocks
+    private InventarioServiceImpl service;
+
+    private Inventario inventario;
+    private InventarioId id;
+
+    @BeforeEach
+    void setUp() {
+        MockitoAnnotations.openMocks(this);
+        id = new InventarioId(1, 1);
+        inventario = new Inventario();
+        inventario.setId(id);
+        inventario.setCantidad(10);
+        inventario.setStockMin(5);
+        inventario.setStockMax(20);
+    }
+
+    @Test
+    void testListar() {
+        when(repo.findAll()).thenReturn(List.of(inventario));
+        List<Inventario> result = service.listar();
+        assertEquals(1, result.size());
+        assertEquals(10, result.get(0).getCantidad());
+    }
+
+    @Test
+    void testObtenerPorId() {
+        when(repo.findById(id)).thenReturn(Optional.of(inventario));
+        Optional<Inventario> result = service.obtenerPorId(id);
+        assertTrue(result.isPresent());
+        assertEquals(10, result.get().getCantidad());
+    }
+
+    @Test
+    void testGuardar() {
+        when(repo.save(inventario)).thenReturn(inventario);
+        Inventario result = service.guardar(inventario);
+        assertNotNull(result);
+        assertEquals(10, result.getCantidad());
+    }
+
+    @Test
+    void testEliminar() {
+        doNothing().when(repo).deleteById(id);
+        service.eliminar(id);
+        verify(repo, times(1)).deleteById(id);
+    }
+}
